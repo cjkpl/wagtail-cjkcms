@@ -1,5 +1,5 @@
 [build-system]
-requires = ["setuptools >= 60", "wheel >= 0.35"]
+requires = ["setuptools >= 77", "wheel >= 0.35"]
 build-backend = "setuptools.build_meta"
 
 [tool.setuptools.dynamic]
@@ -7,11 +7,8 @@ version = { attr = "cjkcms.__version__" }
 dependencies = {file = ["requirements.txt"]}
 optional-dependencies = {dev = { file = ["requirements-dev.txt"] }}
 
-[tool.setuptools]
-packages = ["cjkcms"]
-
-[tool.distutils.bdist_wheel]
-universal = true
+[tool.setuptools.packages.find]
+include = ["cjkcms", "cjkcms.*"]
 
 [tool.ruff]
 line-length = 100
@@ -33,7 +30,7 @@ dynamic = ["version", "dependencies"]
 description = "Wagtail Content Management System, installable as a Django app into any Wagtail 7.x site."
 readme = "README.md"
 requires-python = ">=3.12"
-license = { text = "BSD-3-Clause" }
+license = "BSD-3-Clause"
 authors = [{ name = "Grzegorz Krol", email = "gk@cjk.pl" }]
 keywords = ["wagtail", "django", "cms"]
 classifiers = [
@@ -44,7 +41,6 @@ classifiers = [
     "Framework :: Wagtail",
     "Framework :: Wagtail :: 7",
     "Intended Audience :: Developers",
-    "License :: OSI Approved :: BSD License",
     "Operating System :: OS Independent",
     "Programming Language :: Python",
     "Programming Language :: Python :: 3",

@@ -1,3 +1,5 @@
+__lazy_modules__ = ["bs4"]
+
 import contextlib
 import random
 import string

@@ -1,3 +1,5 @@
+__lazy_modules__ = ["requests"]
+
 import requests
 from wagtail.models import Site
 

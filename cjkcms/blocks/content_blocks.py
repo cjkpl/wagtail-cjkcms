@@ -179,6 +179,12 @@ class NavBaseLinkBlock(BaseBlock):
         max_length=255,
         label=_("Display text"),
     )
+    description = blocks.CharBlock(
+        required=False,
+        max_length=255,
+        label=_("Description"),
+        help_text=_("Optional short text shown under the link in dropdown menus."),
+    )
     image = ImageChooserBlock(
         required=False,
         label=_("Image"),
@@ -201,6 +207,21 @@ class NavExternalLinkBlock(NavBaseLinkBlock):
         label_format = "{display_text} (External Link)"
 
 
+class NavPageLinkStructValue(blocks.StructValue):
+    """
+    Page link value, with its optional anchor as a URL fragment.
+    """
+
+    @property
+    def anchor_fragment(self):
+        """
+        "#anchor", or "" when no anchor is set. A leading "#" typed by
+        the editor is accepted.
+        """
+        anchor = (self.get("anchor") or "").strip().lstrip("#")
+        return f"#{anchor}" if anchor else ""
+
+
 class NavPageLinkBlock(NavBaseLinkBlock):
     """
     Page link.
@@ -209,8 +230,18 @@ class NavPageLinkBlock(NavBaseLinkBlock):
     page = blocks.PageChooserBlock(
         label=_("Page"),
     )
+    anchor = blocks.CharBlock(
+        required=False,
+        max_length=255,
+        label=_("Anchor"),
+        help_text=_(
+            "Optional: link to a section of the page, "
+            "e.g. 'contact' for the element with id 'contact'."
+        ),
+    )
 
     class Meta:
+        value_class = NavPageLinkStructValue
         template = "cjkcms/blocks/page_link_block.html"
         label = _("Page Link")
         label_format = "(Page Link)"

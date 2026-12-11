@@ -21,6 +21,13 @@ migrated to this file.
   never used, is rendered when the project sets `CJKCMS_GTM_ENABLED = True`.
   It is off by default, so sites with an ID already filled in do not start loading
   Tag Manager. With the cookie consent banner enabled, the snippet waits for consent.
+- Navbar links have an optional "Description", shown as small muted text under a
+  sub-link in dropdown menus. It is stored for top-level links too, for projects whose
+  own navbar templates show it. Empty descriptions add no markup.
+- Navbar page links have an optional "Anchor", so a menu item can point to a section
+  of a page (`/about/#history`) while still using the page chooser. A leading `#` is
+  accepted. An anchored link is not marked active on its page, so a dropdown of section
+  links is not highlighted as a whole. No migrations are needed.
 ### Changed
 - Theme CSS/JS and Font Awesome loaded from CDNs now carry Subresource Integrity hashes,
   listed by URL in the new `CJKCMS_ASSET_INTEGRITY` setting. Theme URLs overridden in

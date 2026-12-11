@@ -8,7 +8,7 @@
         <a href="{% block url %}#{% endblock %}"
         {% if value.settings.custom_id %}id="{{value.settings.custom_id}}"{% endif %}
         class="{{aclass}} {% if has_dropdown %}dropdown-toggle{% endif %}
-                {% if is_active_url %}active{% endif %}
+                {% if is_active_url and not value.anchor_fragment %}active{% endif %}
                 {{value.settings.custom_css_class}}"
         {% if has_dropdown %}data-bs-toggle="dropdown"
         data-mdb-dropdown-init
@@ -35,13 +35,16 @@
             {% elif value.document %}
                 {{value.document.title}}
             {% endif %}
+            {% if show_description and value.description %}
+                <small class="d-block text-body-secondary text-wrap">{{ value.description }}</small>
+            {% endif %}
         </a>
 
 
         {% if has_dropdown %}
         <ul class="dropdown-menu">
             {% for sub_link in value.sub_links %}
-                {% include_block sub_link with liclass="" aclass="dropdown-item" %}
+                {% include_block sub_link with liclass="" aclass="dropdown-item" show_description=True %}
             {% endfor %}
             {% if value.show_child_links %}
                 {% for child in value.page.specific.get_index_children %}

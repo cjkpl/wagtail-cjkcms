@@ -103,6 +103,10 @@ migrated to this file.
   results are coloured again. The article media list uses flex utilities instead of the
   dropped `.media` component (the `media` and `media-body` classes stay as hooks), and its
   custom CSS class is no longer joined to `media` without a space.
+- In the page editor, the green "Advanced Settings" button of each block overlapped the
+  heading line Wagtail (since 7.1) draws for the settings as a collapsible panel. On
+  Wagtail 7.1 and later the settings now use that panel only, collapsed until opened;
+  Wagtail 7.0 keeps the button. No data or migrations change.
 ### Removed
 - Dropped the `wagtail-color-panel` dependency; internal color fields now use native widgets.
 

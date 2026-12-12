@@ -10,6 +10,7 @@ from django.utils.functional import cached_property
 from django.utils.safestring import mark_safe
 from django.utils.translation import gettext_lazy as _
 from taggit.models import Tag
+from wagtail import VERSION as WAGTAIL_VERSION
 from wagtail import blocks
 from wagtail.coreutils import resolve_model_string
 from wagtail.documents.blocks import DocumentChooserBlock
@@ -187,6 +188,11 @@ class ButtonMixin(blocks.StructBlock):
     )
 
 
+# Since Wagtail 7.1, a StructBlock inside another block is drawn as a collapsible
+# panel with its own toggle. Wagtail 7.0 needs cjkcms's "Advanced Settings" button.
+WAGTAIL_HAS_COLLAPSIBLE_STRUCTS = WAGTAIL_VERSION >= (7, 1)
+
+
 class CjkcmsAdvSettings(blocks.StructBlock):
     """
     Common fields each block should have,
@@ -251,7 +257,15 @@ class CjkcmsAdvSettings(blocks.StructBlock):
     visible_to = blocks.DateTimeBlock(required=False, label=_("Visible to"))
 
     class Meta:
-        form_template = "wagtailadmin/block_forms/base_block_settings_struct.html"
+        # Wagtail's own panel, collapsed until opened; on Wagtail 7.0 the form
+        # template hides the fields behind a button instead. (That template's
+        # button overlaps the panel's heading on later versions.)
+        form_template = (
+            None
+            if WAGTAIL_HAS_COLLAPSIBLE_STRUCTS
+            else "wagtailadmin/block_forms/base_block_settings_struct.html"
+        )
+        collapsed = True
         label = _("Advanced Settings")
 
     def __init__(self, local_blocks=None, template_choices=None, **kwargs):

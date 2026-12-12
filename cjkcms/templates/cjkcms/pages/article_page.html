@@ -17,12 +17,12 @@
                 <p class="lead">{{self.caption}}</p>
                 {% endif %}
                 <p>
-                    {% if settings.cjkcms.LayoutSettings.articles_show_author %}
-                        {% if self.author %}
-                        <img class="article-author-img rounded-circle me-2" src="{% avatar_url self.author %}">
-                        {% elif self.owner %}
-                        <img class="article-author-img rounded-circle me-2" src="{% avatar_url self.author %}">
-                        {% endif %}
+                    {% comment %}
+                      Only an author chosen in the article has an avatar: the page owner
+                      (whoever created the page) is not published as its author.
+                    {% endcomment %}
+                    {% if settings.cjkcms.LayoutSettings.articles_show_author and self.author %}
+                        <img class="article-author-img rounded-circle me-2" src="{% avatar_url self.author %}" alt="{{ self.seo_author }}">
                         <span class="mx-2"></span>
                     {% endif %}
                     {% if settings.cjkcms.LayoutSettings.articles_date_format %}

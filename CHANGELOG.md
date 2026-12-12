@@ -107,6 +107,10 @@ migrated to this file.
   heading line Wagtail (since 7.1) draws for the settings as a collapsible panel. On
   Wagtail 7.1 and later the settings now use that panel only, collapsed until opened;
   Wagtail 7.0 keeps the button. No data or migrations change.
+- An article without an author showed Wagtail's default avatar: the template meant to
+  fall back to the page owner's avatar, but asked for the (empty) author's. It now shows
+  no avatar then, rather than the owner's, since the owner is not chosen as the author.
+  The author's avatar has the author's name as alternative text.
 ### Removed
 - Dropped the `wagtail-color-panel` dependency; internal color fields now use native widgets.
 

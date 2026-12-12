@@ -53,6 +53,10 @@ CDNs. Each of these files is listed in `CJKCMS_ASSET_INTEGRITY` with its
 [Subresource Integrity](https://developer.mozilla.org/en-US/docs/Web/Security/Subresource_Integrity)
 hash, so the browser refuses a file which was altered on the CDN.
 
+The local theme variants, `Bootstrap 5 (local)` and the `MDBootstrap 5 (local)` ones,
+are served from cjkcms's own static files: they need no hashes and make no requests
+to a CDN.
+
 Files are matched by their full URL. If you point a theme to a different file
 through `CJKCMS_THEME_FILES`, it is loaded without a check unless you add its hash:
 

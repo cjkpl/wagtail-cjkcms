@@ -28,7 +28,15 @@ migrated to this file.
   of a page (`/about/#history`) while still using the page chooser. A leading `#` is
   accepted. An anchored link is not marked active on its page, so a dropdown of section
   links is not highlighted as a whole. No migrations are needed.
+- "Bootstrap 5 (local)" theme variant (`bootstrap5.local`): Bootstrap 5.3.9 served from
+  cjkcms's own static files, so pages load nothing from a CDN (e.g. for sites which must
+  not pass visitors' IP addresses to third parties). Choose it in Layout settings ->
+  Theme variant. No migrations are needed; deployment requires collectstatic.
 ### Changed
+- Bootstrap updated to 5.3.9 (from 5.3.3), Bootswatch themes to 5.3.8, their latest
+  release, with the Bootstrap 5.3.9 scripts, and MDB UI Kit to 9.4.0 (from 8.1.0 on the
+  CDN, 9.3.0 bundled). The integrity hashes are updated; every file was checked against
+  its npm package.
 - Theme CSS/JS and Font Awesome loaded from CDNs now carry Subresource Integrity hashes,
   listed by URL in the new `CJKCMS_ASSET_INTEGRITY` setting. Theme URLs overridden in
   `CJKCMS_THEME_FILES` are loaded as before, without a check. Projects overriding
@@ -61,6 +69,9 @@ migrated to this file.
   falls back to the owner). `seo_author` is now a property on article pages, as in
   wagtailseo, so their structured data gets the name rather than a method.
 ### Fixed
+- The "MDBootstrap 5 dark (local)" theme loaded `mdb.dark.min.css`, which MDB no longer
+  ships (since 7.0), so pages had no theme stylesheet. It now loads `mdb.min.css`; the
+  dark look comes from the "Dark theme" colour scheme (`data-mdb-theme="dark"`).
 - Isolated page template and child-page ordering choices per page/form instance,
   preventing intermittent validation errors when different page types are instantiated.
   Existing template settings and stored values are unchanged; no migration is needed.

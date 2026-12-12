@@ -1,5 +1,6 @@
 import re
 
+from django.contrib.staticfiles import finders
 from django.test import Client, TestCase, override_settings
 from wagtail.models import Page, Site
 
@@ -64,9 +65,31 @@ class AssetIntegrityTests(TestCase):
         self.assertIn(f'integrity="{integrity}"', tag_for(html, FONT_AWESOME_URL))
 
     def test_local_theme_has_no_integrity(self):
-        html = self.render(frontend_theme="mdb.light")
-        for path in cms_settings.CJKCMS_THEME_FILES["mdb.light"]:
-            self.assertNotIn("integrity", tag_for(html, f"/static/{path}"))
+        for theme in ("mdb.light", "bootstrap5.local"):
+            with self.subTest(theme=theme):
+                html = self.render(frontend_theme=theme)
+                for path in cms_settings.CJKCMS_THEME_FILES[theme]:
+                    self.assertNotIn("integrity", tag_for(html, f"/static/{path}"))
+
+    def test_local_bootstrap_loads_nothing_from_a_cdn(self):
+        html = self.render(frontend_theme="bootstrap5.local")
+        self.assertIn("/static/vendor/bootstrap/css/bootstrap.min.css", html)
+        self.assertIn("/static/vendor/bootstrap/js/bootstrap.bundle.min.js", html)
+        for url in cms_settings.CJKCMS_THEME_FILES["bootstrap5"]:
+            self.assertNotIn(url, html)
+
+    def test_every_theme_choice_has_files(self):
+        for theme, _label in cms_settings.CJKCMS_FRONTEND_THEME_CHOICES:
+            with self.subTest(theme=theme):
+                self.assertEqual(len(cms_settings.CJKCMS_THEME_FILES[theme]), 2)
+
+    def test_local_theme_files_exist(self):
+        for theme, files in cms_settings.CJKCMS_THEME_FILES.items():
+            for path in files:
+                if path.startswith("https") or path == "@include":
+                    continue
+                with self.subTest(theme=theme, path=path):
+                    self.assertIsNotNone(finders.find(path))
 
     def test_project_theme_urls_have_no_integrity(self):
         theme_files = {

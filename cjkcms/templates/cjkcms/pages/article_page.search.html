@@ -19,8 +19,10 @@
         {% endif %}
 
         <p class="text-muted">
+            {% if page.seo_author %}
             <span class="article-author">{{page.seo_author}}</span>
             <span class="mx-2">&bull;</span>
+            {% endif %}
             <span class="article-date">{{ page.seo_published_at }}</span>
         </p>
 

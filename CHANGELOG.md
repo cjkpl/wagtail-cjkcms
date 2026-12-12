@@ -53,6 +53,13 @@ migrated to this file.
   `CjkcmsPage.get_layout_settings()` does the same for the site's layout settings.
   Rendering a page no longer repeats these queries for each SEO property
   (an empty web page went from 41 to 22 queries).
+- Warning! The page owner (whoever created the page) is no longer published as the author
+  of an article. Articles without "Author" or "Display author as" showed the owner's name
+  in search results, article lists and cards, and in author metadata on sites using the
+  "article" Open Graph type; they now name no author. Set "Author" or "Display author as"
+  on articles that should keep a name. Other pages name no author either (wagtailseo
+  falls back to the owner). `seo_author` is now a property on article pages, as in
+  wagtailseo, so their structured data gets the name rather than a method.
 ### Fixed
 - Isolated page template and child-page ordering choices per page/form instance,
   preventing intermittent validation errors when different page types are instantiated.

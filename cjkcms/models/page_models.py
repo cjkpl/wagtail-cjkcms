@@ -418,6 +418,15 @@ class CjkcmsPage(WagtailCacheMixin, SeoMixin, Page, metaclass=CjkcmsPageMeta):
         return self._meta.verbose_name
 
     @property
+    def seo_author(self) -> str:
+        """
+        Override of the property in SeoMixin, which names the page owner.
+        The owner is whoever created the page, not someone chosen to be named
+        as its author, so pages have no author unless their type adds one.
+        """
+        return ""
+
+    @property
     def breadcrumb_title(self) -> str:
         """
         Gets breadcrumb title, or page title if not set.
@@ -759,16 +768,17 @@ class CjkcmsArticlePage(CjkcmsWebPage):
         verbose_name=_("Display publish date"),
     )
 
+    @property
     def seo_author(self) -> str:
         """
-        Override of method in SeoMixin.
-        Gets author name using a fallback.
+        The author's name as chosen in the article: "Display author as", else
+        the author's name. Never the page owner, who is not chosen as author.
         """
         if self.author_display:
             return self.author_display
         if self.author:
             return self.author.get_full_name()
-        return self.owner.get_full_name() if self.owner else ""
+        return ""
 
     @property
     def seo_published_at(self) -> datetime:

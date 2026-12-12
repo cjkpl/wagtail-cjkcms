@@ -15,7 +15,7 @@
         {% endif %}
         <div class="media-body flex-grow-1">
             <h5 class="mt-0"><a href="{{article.url}}">{{article.title}}</a></h5>
-            <div class="card-subtitle mb-2 text-muted">{{article.seo_published_at}} &bull; {{article.seo_author}}</div>
+            <div class="card-subtitle mb-2 text-muted">{{article.seo_published_at}}{% if article.seo_author %} &bull; {{article.seo_author}}{% endif %}</div>
             <div class="card-subtitle mb-2 text-muted">{{article.caption}}</div>
             {% if self.show_preview %}
             <p>{{article.body_preview}}</p>

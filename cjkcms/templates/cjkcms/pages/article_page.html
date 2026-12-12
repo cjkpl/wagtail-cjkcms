@@ -19,9 +19,9 @@
                 <p>
                     {% if settings.cjkcms.LayoutSettings.articles_show_author %}
                         {% if self.author %}
-                        <img class="article-author-img rounded-circle mr-2" src="{% avatar_url self.author %}">
+                        <img class="article-author-img rounded-circle me-2" src="{% avatar_url self.author %}">
                         {% elif self.owner %}
-                        <img class="article-author-img rounded-circle mr-2" src="{% avatar_url self.author %}">
+                        <img class="article-author-img rounded-circle me-2" src="{% avatar_url self.author %}">
                         {% endif %}
                         <span class="mx-2"></span>
                     {% endif %}

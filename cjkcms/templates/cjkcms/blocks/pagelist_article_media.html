@@ -5,15 +5,15 @@
 
     {% for page in pages %}
     {% with page.specific as article %}
-    <div class="media{{self.settings.custom_css_class}}"
+    <div class="media d-flex align-items-start mb-4 {{self.settings.custom_css_class}}"
      {% if self.settings.custom_id %}
      id="{{self.settings.custom_id}}"
      {% endif %}>
         {% if article.cover_image %}
             {% image article.cover_image fill-150x100 as cover_image %}
-            <a href="{{article.url}}"><img class="mr-3" src="{{cover_image.url}}" alt="{{cover_image.title}}"></a>
+            <a class="flex-shrink-0 me-3" href="{{article.url}}"><img src="{{cover_image.url}}" alt="{{cover_image.title}}"></a>
         {% endif %}
-        <div class="media-body">
+        <div class="media-body flex-grow-1">
             <h5 class="mt-0"><a href="{{article.url}}">{{article.title}}</a></h5>
             <div class="card-subtitle mb-2 text-muted">{{article.seo_published_at}} &bull; {{article.seo_author}}</div>
             <div class="card-subtitle mb-2 text-muted">{{article.caption}}</div>

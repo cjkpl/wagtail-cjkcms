@@ -32,9 +32,7 @@
                     {% bootstrap_field form.sort size='lg' %}
                 </div>
                 <div class="col-lg-3 pb-3">
-                    <div class="form-group">
-                        <button class="btn btn-lg btn-block btn-outline-primary" type="submit">{% trans 'Search' %}</button>
-                    </div>
+                    <button class="btn btn-lg btn-outline-primary w-100" type="submit">{% trans 'Search' %}</button>
                 </div>
             </div>
         </form>
@@ -53,7 +51,7 @@
                         {% query_update qs_nop 't' key as qs_t %}
                         <li class="nav-item">
                             <a class="nav-link {% if active_search_model == key %}active{% endif %}" href="?{{ qs_t.urlencode }}">{{ result.model|get_plural_name_of_class }}
-                            <span class="badge badge-info">
+                            <span class="badge text-bg-info">
                                 {{ result.count }}
                                 <span class="visually-hidden">search results</span>
                             </span>

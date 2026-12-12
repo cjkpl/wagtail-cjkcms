@@ -97,6 +97,12 @@ migrated to this file.
   the search page, and the search page failed with a server error when such a model had no
   `search_template`. Each result is now rendered once, with its model's `search_template`
   or else with `cjkcms/pages/search_result.html`.
+- Bootstrap 4 class names and attributes left in front-end templates are replaced with
+  their Bootstrap 5 equivalents, as used by every theme cjkcms offers. Most visibly: the
+  modal block's button opens its modal again (it used `data-toggle`), and badges in search
+  results are coloured again. The article media list uses flex utilities instead of the
+  dropped `.media` component (the `media` and `media-body` classes stay as hooks), and its
+  custom CSS class is no longer joined to `media` without a space.
 ### Removed
 - Dropped the `wagtail-color-panel` dependency; internal color fields now use native widgets.
 

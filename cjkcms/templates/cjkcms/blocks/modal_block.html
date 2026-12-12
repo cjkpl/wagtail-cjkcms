@@ -1,13 +1,15 @@
 {% extends 'cjkcms/blocks/base_block.html' %}
 
-{% load wagtailcore_tags wagtailimages_tags cjkcms_tags %}
+{% load i18n wagtailcore_tags wagtailimages_tags cjkcms_tags %}
 
 {% block block_render %}
 
 {% generate_random_id as modal_id %}
-<a href="#" data-toggle="modal" data-target="#{{modal_id}}" role="button" class="btn {{self.button_size}} {{self.button_style}}">{{self.button_title}}</a>
+<a href="#" role="button" class="btn {{self.button_size}} {{self.button_style}}"
+   data-bs-toggle="modal" data-bs-target="#{{modal_id}}"
+   data-mdb-modal-init data-mdb-target="#{{modal_id}}">{{self.button_title}}</a>
 
-<div id="{{modal_id}}" class="modal fade" role="dialog">
+<div id="{{modal_id}}" class="modal fade" tabindex="-1" role="dialog">
   <div class="modal-dialog">
 
     <div class="modal-content">
@@ -15,9 +17,7 @@
         {% if self.header %}
         <h5 class="modal-title">{% include_block self.header %}</h5>
         {% endif %}
-        <button type="button" class="close modal-close" data-dismiss="modal">
-          <span aria-hidden="true">&times;</span>
-        </button>
+        <button type="button" class="btn-close modal-close" data-bs-dismiss="modal" data-mdb-dismiss="modal" aria-label="{% trans 'Close' %}"></button>
       </div>
 
       <div class="modal-body">

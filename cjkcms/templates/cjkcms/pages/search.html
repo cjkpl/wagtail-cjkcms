@@ -69,19 +69,17 @@
 
 
         {% if results_paginated.object_list %}
-            {% for page in results_paginated %}
+            {% for result in results_paginated %}
             <div class="mb-5">
-                {% if results_paginated.object_list %}
-                {% if page|is_not_page %}
-                {% include page.search_template %}
-                {% endif %}
-                {% with page=page.specific %}
-                    {% if page.search_template %}
-                        {% include page.search_template %}
-                    {% else %}
-                        {% include "cjkcms/pages/search_result.html" %}
-                    {% endif %}
-                {% endwith %}
+                {# Each result is drawn by its model's search_template, as "page". #}
+                {% if result|is_not_page %}
+                    {% with page=result %}
+                        {% include page.search_template|default:"cjkcms/pages/search_result.html" %}
+                    {% endwith %}
+                {% else %}
+                    {% with page=result.specific %}
+                        {% include page.search_template|default:"cjkcms/pages/search_result.html" %}
+                    {% endwith %}
                 {% endif %}
             </div>
             {% endfor %}

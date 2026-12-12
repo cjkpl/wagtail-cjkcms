@@ -92,6 +92,11 @@ migrated to this file.
   contain the JavaScript or CSS code of blocks such as the countdown or icon with text.
 - The admin sidebar showed two "Navigation" items, one for navigation bars and one for
   footers. Footers are listed under Snippets again; "Navigation" opens the navigation bars.
+- Search results that are not pages (models with `search_filterable = True`, e.g. snippets
+  or documents) were rendered twice, the second time as an empty result linking back to
+  the search page, and the search page failed with a server error when such a model had no
+  `search_template`. Each result is now rendered once, with its model's `search_template`
+  or else with `cjkcms/pages/search_result.html`.
 ### Removed
 - Dropped the `wagtail-color-panel` dependency; internal color fields now use native widgets.
 

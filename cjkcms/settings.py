@@ -169,7 +169,8 @@ class _DefaultSettings:
             "vendor/mdb/js/mdb.umd.min.js",
         ],
         # MDB 7+ has no separate dark stylesheet; dark mode is the
-        # data-mdb-theme attribute, set from the colour scheme setting.
+        # data-mdb-theme attribute, which this theme always sets to "dark"
+        # (see LayoutSettings.page_color_scheme).
         "mdb.dark": [  # 9.4.0
             "vendor/mdb/css/mdb.min.css",
             "vendor/mdb/js/mdb.umd.min.js",

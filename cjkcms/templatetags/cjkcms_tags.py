@@ -192,11 +192,11 @@ def get_navbar_css(context):
     # if layout.navba_class is not set, but layout.navbar_fixed is set,
     # we need a background color for the navbar to protect from overlapping
     # content below when scrolling. So, try to guess the navbar class:
-    # if layout.color_scheme is set, use that, else use "navbar-light bg-light"
+    # if the page colour scheme is set, use that, else use "navbar-light bg-light"
     if not layout.navbar_class and layout.navbar_fixed:
-        if layout.color_scheme:
+        if layout.page_color_scheme:
             layout.navbar_class = (
-                f"navbar-{layout.color_scheme} bg-{layout.color_scheme}"
+                f"navbar-{layout.page_color_scheme} bg-{layout.page_color_scheme}"
             )
         else:
             layout.navbar_class = "navbar-light bg-light"

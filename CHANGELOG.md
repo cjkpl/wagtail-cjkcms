@@ -70,8 +70,10 @@ migrated to this file.
   wagtailseo, so their structured data gets the name rather than a method.
 ### Fixed
 - The "MDBootstrap 5 dark (local)" theme loaded `mdb.dark.min.css`, which MDB no longer
-  ships (since 7.0), so pages had no theme stylesheet. It now loads `mdb.min.css`; the
-  dark look comes from the "Dark theme" colour scheme (`data-mdb-theme="dark"`).
+  ships (since 7.0), so pages had no theme stylesheet. It now loads `mdb.min.css` and
+  shows pages dark (`data-mdb-theme="dark"`) whatever the colour scheme setting. Sites
+  that override `cjkcms/pages/base.html` should take `data-mdb-theme` from the new
+  `LayoutSettings.page_color_scheme` instead of `color_scheme`.
 - Isolated page template and child-page ordering choices per page/form instance,
   preventing intermittent validation errors when different page types are instantiated.
   Existing template settings and stored values are unchanged; no migration is needed.

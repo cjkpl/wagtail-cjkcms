@@ -474,6 +474,16 @@ class LayoutSettings(ClusterableModel, BaseSiteSetting):
             self.search_format = cms_settings.CJKCMS_FRONTEND_SEARCH_FORMAT_DEFAULT
             self.base_template = cms_settings.CJKCMS_BASE_TEMPLATE_DEFAULT
 
+    @property
+    def page_color_scheme(self):
+        """
+        The colour scheme pages are shown in (their data-mdb-theme attribute).
+        The "MDBootstrap 5 dark" theme is always dark, whatever the colour scheme.
+        """
+        if self.frontend_theme == "mdb.dark":
+            return "dark"
+        return self.color_scheme
+
 
 class NavbarOrderable(Orderable, models.Model):
     navbar_chooser = ParentalKey(

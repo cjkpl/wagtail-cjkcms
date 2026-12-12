@@ -1,4 +1,4 @@
-VERSION = (26, 10, 5, "")
+VERSION = (26, 12, 1, "")
 
 __version_info__ = VERSION
 __version__ = ".".join(map(str, VERSION[:3])) + (f"-{VERSION[3]}" if VERSION[3] else "")

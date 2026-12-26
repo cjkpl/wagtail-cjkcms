@@ -26,6 +26,8 @@ stylesheets still follow **Settings → Layout**.
 
 ### 1. Create the asset template
 
+<!-- Keep Django examples literal in GitHub Pages. {% raw %} -->
+
 Save this as `templates/myapp/landing_assets.html` in your Django app.
 An empty block omits that stylesheet. To keep Font Awesome, remove the
 `font_awesome` line.
@@ -53,6 +55,8 @@ page template, add just the `frontend_assets` block to it.
 Django renders included templates separately. Put the individual stylesheet
 overrides in `landing_assets.html`. Defining them directly in `landing.html`
 has no effect.
+
+<!-- {% endraw %} -->
 
 ### 3. Select the template in Wagtail
 

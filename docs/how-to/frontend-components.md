@@ -4,6 +4,8 @@ Use the following template includes only where you want these controls. Run
 `collectstatic` when deploying the sharing components. Their styles and script
 are local. Bootstrap Icons are optional, since each control has a text label.
 
+<!-- Keep Django examples literal in GitHub Pages. {% raw %} -->
+
 ## Inline sharing buttons
 
 ```django
@@ -50,6 +52,8 @@ selects the URL for manual copying.
 {% include "cjkcms/snippets/edit-page-button.html" with instance=page type="main_button" text="Edit this page" %}
 {% include "cjkcms/snippets/edit-page-button.html" with instance=navbar type="link" text="Edit navigation" %}
 ```
+
+<!-- {% endraw %} -->
 
 Pass a saved page or registered snippet. The request user must have Wagtail
 admin access and permission to edit that object. Keep these links outside

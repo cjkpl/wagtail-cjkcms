@@ -1,0 +1,13 @@
+{% load cjkcms_components i18n %}
+{% with url=url_to_share|urlencode:"" %}
+<ul class="cjkcms-share-links" style="--share-opacity: {{ button_opacity|share_opacity }}">
+    <li><a href="https://www.facebook.com/sharer/sharer.php?u={{ url }}" class="cjkcms-facebook" target="_blank" rel="noopener noreferrer">
+        <i class="bi bi-facebook" aria-hidden="true"></i>{% translate "Share on Facebook" %}</a></li>
+    <li><a href="https://twitter.com/intent/tweet?url={{ url }}" class="cjkcms-twitter" target="_blank" rel="noopener noreferrer">
+        <i class="bi bi-twitter" aria-hidden="true"></i>{% translate "Share on X" %}</a></li>
+    <li><a href="https://t.me/share/url?url={{ url }}" class="cjkcms-telegram" target="_blank" rel="noopener noreferrer">
+        <i class="bi bi-telegram" aria-hidden="true"></i>{% translate "Share on Telegram" %}</a></li>
+    <li><a href="https://api.whatsapp.com/send?text={{ url }}" class="cjkcms-whatsapp" target="_blank" rel="noopener noreferrer">
+        <i class="bi bi-whatsapp" aria-hidden="true"></i>{% translate "Share on WhatsApp" %}</a></li>
+</ul>
+{% endwith %}

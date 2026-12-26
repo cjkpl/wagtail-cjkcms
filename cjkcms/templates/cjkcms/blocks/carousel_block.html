@@ -2,6 +2,7 @@
 {% load wagtailcore_tags wagtailimages_tags %}
 
 {% block block_render %}
+{% with slides=self.carousel.carousel_slides.all %}
 
 <div id="carousel-{{self.carousel.id}}" 
      class="carousel slide {{self.carousel.animation}}" 
@@ -9,7 +10,7 @@
 
     {% if self.carousel.show_indicators %}
     <div class="carousel-indicators">
-    {% for item in self.carousel.carousel_slides.all %}
+    {% for item in slides %}
         <button type="button"
                 data-bs-target="#carousel-{{self.carousel.id}}" 
                 data-mdb-target="#carousel-{{self.carousel.id}}"
@@ -23,7 +24,7 @@
     {% endif %}
 
     <div class="carousel-inner">
-    {% for item in self.carousel.carousel_slides.all %}
+    {% for item in slides %}
         {% block carousel_slide %}
         <div class="carousel-item {% if not item.image %}no-img{% endif %} {% if forloop.counter0 == 0 %}active{% endif %} {{item.custom_css_class}}"
             {% if item.custom_id %}id="{{item.custom_id}}"{% endif %} 
@@ -65,4 +66,5 @@
 
 </div>
 
+{% endwith %}
 {% endblock %}

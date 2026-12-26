@@ -2,7 +2,8 @@ from datetime import UTC, datetime, timedelta
 
 from django.test import SimpleTestCase
 
-from cjkcms.blocks import QuoteBlock
+from cjkcms.blocks import MultiStepInstructionsBlock, QuoteBlock
+from cjkcms.blocks.content_blocks import PriceListItemBlock
 
 
 class CountingQuoteBlock(QuoteBlock):
@@ -44,3 +45,9 @@ class BlockRenderTests(SimpleTestCase):
                 block, html = self.render(**settings)
                 self.assertEqual(html, "")
                 self.assertEqual(block.context_calls, 0)
+
+    def test_custom_id_on_instructions_and_price_items(self):
+        for block in (MultiStepInstructionsBlock(), PriceListItemBlock()):
+            with self.subTest(block=block):
+                value = block.to_python({"settings": {"custom_id": "details"}})
+                self.assertIn('id="details"', block.render(value, context={}))

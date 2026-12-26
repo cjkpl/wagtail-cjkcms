@@ -1,138 +1,57 @@
 # Changelog
 
-All notable changes to this project will be documented in this file.
-
-The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
-and this project adheres to [Calendar Versioning](https://calver.org/).
-
-Pre-2023/08-15 changelog is available in [CHANGELOG_old.md](CHANGELOG_old.md), it will be gradually 
-migrated to this file.
+Selected changes and upgrade steps. See the [commit history](https://github.com/cjkpl/wagtail-cjkcms/commits/main/) for details.
 
 ## [Unreleased]
-### Added
-- Personal snippet listing display options: optional column visibility and rows
-  per page, stored per user/listing without modifying project user models.
-  Enabled for CMS snippets, with reusable viewset/mixin support for project snippets.
-  Changes save automatically and refresh the listing in place, without an Apply button.
-  Deployment requires migrations and collectstatic.
-- Built-in Draftail character and word counters, adapted from `wagtail-character-counter`.
-  The standalone app takes precedence while it remains in `INSTALLED_APPS`, avoiding duplicate counters.
-- Google Tag Manager support: the GTM ID from Settings -> Tracking, which was stored but
-  never used, is rendered when the project sets `CJKCMS_GTM_ENABLED = True`.
-  It is off by default, so sites with an ID already filled in do not start loading
-  Tag Manager. With the cookie consent banner enabled, the snippet waits for consent.
-- Navbar links have an optional "Description", shown as small muted text under a
-  sub-link in dropdown menus. It is stored for top-level links too, for projects whose
-  own navbar templates show it. Empty descriptions add no markup.
-- Navbar page links have an optional "Anchor", so a menu item can point to a section
-  of a page (`/about/#history`) while still using the page chooser. A leading `#` is
-  accepted. An anchored link is not marked active on its page, so a dropdown of section
-  links is not highlighted as a whole. No migrations are needed.
-- "Bootstrap 5 (local)" theme variant (`bootstrap5.local`): Bootstrap 5.3.9 served from
-  cjkcms's own static files, so pages load nothing from a CDN (e.g. for sites which must
-  not pass visitors' IP addresses to third parties). Choose it in Layout settings ->
-  Theme variant. No migrations are needed; deployment requires collectstatic.
-### Changed
-- Bootstrap updated to 5.3.9 (from 5.3.3), Bootswatch themes to 5.3.8, their latest
-  release, with the Bootstrap 5.3.9 scripts, and MDB UI Kit to 9.4.0 (from 8.1.0 on the
-  CDN, 9.3.0 bundled). The integrity hashes are updated; every file was checked against
-  its npm package.
-- Theme CSS/JS and Font Awesome loaded from CDNs now carry Subresource Integrity hashes,
-  listed by URL in the new `CJKCMS_ASSET_INTEGRITY` setting. Theme URLs overridden in
-  `CJKCMS_THEME_FILES` are loaded as before, without a check. Projects overriding
-  `frontend_assets.html` or `frontend_scripts.html` are not affected.
-- The search page loads at most `CJKCMS_SEARCH_MAX_RESULTS` results per searchable model
-  (default 1000), so a very broad query can no longer exhaust memory. Result counts still
-  report every match. Set it to `None` to restore loading all matches. Models with fewer
-  matches than the limit now also need one query instead of two.
-- The image gallery block and the favicon links load their image renditions with one
-  query each, instead of two per gallery image and four for the favicon. The
-  `get_pictures` tag accepts a `renditions` argument listing the image filters a
-  customised gallery template uses, and returns no pictures for a deleted collection
-  instead of raising an error. Projects overriding the `favicon` block are not affected.
-- `body_preview` is computed once per page instance and body. An article without a search
-  description or caption used to render its whole body three more times per page view,
-  once for each meta description tag, repeating all queries of its blocks.
-- Navbar items set to show child pages check for a live child with an `EXISTS` query
-  instead of loading every child page on each page view.
-- Blocks hidden by their visibility settings are skipped before their template context
-  is built, saving the queries of e.g. a hidden "Latest Pages" block.
-- `CjkcmsPage.get_site()` now looks the site up once per page instance, and the new
-  `CjkcmsPage.get_layout_settings()` does the same for the site's layout settings.
-  Rendering a page no longer repeats these queries for each SEO property
-  (an empty web page went from 41 to 22 queries).
-- Warning! The page owner (whoever created the page) is no longer published as the author
-  of an article. Articles without "Author" or "Display author as" showed the owner's name
-  in search results, article lists and cards, and in author metadata on sites using the
-  "article" Open Graph type; they now name no author. Set "Author" or "Display author as"
-  on articles that should keep a name. Other pages name no author either (wagtailseo
-  falls back to the owner). `seo_author` is now a property on article pages, as in
-  wagtailseo, so their structured data gets the name rather than a method.
-### Fixed
-- The "MDBootstrap 5 dark (local)" theme loaded `mdb.dark.min.css`, which MDB no longer
-  ships (since 7.0), so pages had no theme stylesheet. It now loads `mdb.min.css` and
-  shows pages dark (`data-mdb-theme="dark"`) whatever the colour scheme setting. Sites
-  that override `cjkcms/pages/base.html` should take `data-mdb-theme` from the new
-  `LayoutSettings.page_color_scheme` instead of `color_scheme`.
-- Isolated page template and child-page ordering choices per page/form instance,
-  preventing intermittent validation errors when different page types are instantiated.
-  Existing template settings and stored values are unchanged; no migration is needed.
-- Removed the CSRF token from the navbar search forms. They submit over GET, so the token
-  was never checked, but it leaked into search URLs and stopped the page cache from serving
-  anonymous visitors. Warning! Sites with the navbar search box enabled will now really be
-  served from the page cache: content rendered per request (e.g. blocks with "visible
-  from/to" dates) stays as cached until the cache expires or a page/snippet is saved.
-- Copying, aliasing or translating a page no longer resets "Show list of child pages",
-  "Show list of related pages" and "Order child pages by" to the defaults of the page type.
-  Values passed when constructing a page in code are kept as well. Pages copied before
-  this fix are not corrected automatically.
-- Mailchimp merge fields entered by editors are rendered with a bare template engine.
-  They can still use form field variables and built-in filters, but can no longer load
-  tag libraries (and through them read Django settings) or include other templates.
-- `OEmbedFinderWithReferer` waits at most 10 seconds for a provider instead of
-  indefinitely, and reports a video response without HTML as "embed not found"
-  rather than failing with a server error.
-- Ordering child pages by a classifier no longer fails on PostgreSQL ("more than one row
-  returned by a subquery") when a child page has several terms of that classifier.
-  Such a page is placed by the first of its terms.
-- Carousel block markup: the indicator buttons were missing the end of their opening tag,
-  slides got their custom ID prefixed with `#`, and the control labels had a stray quote.
-- Several countdown blocks on one page no longer interfere with each other: every block
-  started every countdown on the page. The element keeps `id="mycountdown"`, unless
-  the block has a Custom ID, which is now used.
-- The Google Analytics snippet no longer configures a second, empty property
-  (`gtag('config', '')`), left over from the removed Universal Analytics ID.
-- A page with an image gallery whose collection or tag has been deleted no longer fails
-  with a server error. Without its collection the gallery is empty; without its tag it
-  shows the whole collection. The editor is asked to choose again when the page is edited.
-- `robots.txt` gives the sitemap as an absolute URL built from the Wagtail site
-  (e.g. `https://www.example.com/sitemap.xml`), as crawlers require, instead of
-  `/sitemap.xml`. Projects with their own `cjkcms/robots.txt` template are not affected.
-- Page previews (`body_preview`, also used as the meta description of articles) no longer
-  contain the JavaScript or CSS code of blocks such as the countdown or icon with text.
-- The admin sidebar showed two "Navigation" items, one for navigation bars and one for
-  footers. Footers are listed under Snippets again; "Navigation" opens the navigation bars.
-- Search results that are not pages (models with `search_filterable = True`, e.g. snippets
-  or documents) were rendered twice, the second time as an empty result linking back to
-  the search page, and the search page failed with a server error when such a model had no
-  `search_template`. Each result is now rendered once, with its model's `search_template`
-  or else with `cjkcms/pages/search_result.html`.
-- Bootstrap 4 class names and attributes left in front-end templates are replaced with
-  their Bootstrap 5 equivalents, as used by every theme cjkcms offers. Most visibly: the
-  modal block's button opens its modal again (it used `data-toggle`), and badges in search
-  results are coloured again. The article media list uses flex utilities instead of the
-  dropped `.media` component (the `media` and `media-body` classes stay as hooks), and its
-  custom CSS class is no longer joined to `media` without a space.
-- In the page editor, the green "Advanced Settings" button of each block overlapped the
-  heading line Wagtail (since 7.1) draws for the settings as a collapsible panel. On
-  Wagtail 7.1 and later the settings now use that panel only, collapsed until opened;
-  Wagtail 7.0 keeps the button. No data or migrations change.
-- An article without an author showed Wagtail's default avatar: the template meant to
-  fall back to the page owner's avatar, but asked for the (empty) author's. It now shows
-  no avatar then, rather than the owner's, since the owner is not chosen as the author.
-  The author's avatar has the author's name as alternative text.
-### Removed
-- Dropped the `wagtail-color-panel` dependency; internal color fields now use native widgets.
+
+## [26.12.3] - 2026-12-26
+
+- **Security** — Fixed stored XSS in navigation labels, buttons, downloads, image links and search descriptions.
+- Added [sharing and edit controls](docs/how-to/frontend-components.md) and [per-page stylesheet overrides](docs/how-to/change-layout.md).
+- Added accordion panel visibility. Existing panels stay visible. Custom IDs now work on panels, multi-step instructions and price list items.
+- **Upgrade** — Run `migrate` and `collectstatic`. Review template overrides for escaping, use `accordion.visible_panels` in custom accordion templates and clear page caches.
+
+## [26.12.2] - 2026-12-13
+
+- Added local Bootstrap 5, updated Bootstrap, Bootswatch and MDB, and fixed the local MDB dark theme.
+- **Upgrade** — Run `collectstatic`. Custom base templates should use `LayoutSettings.page_color_scheme` for `data-mdb-theme`.
+
+## [26.12.1] - 2026-12-12
+
+- Added navbar descriptions and anchors. Fixed duplicate search results and updated templates for Bootstrap 5.
+- **Upgrade** — Page owners no longer appear as article authors by default. Set “Author” or “Display author as” where needed.
+
+## [26.10.1–26.10.5]
+
+- Added Draftail counters, personal snippet listing preferences and opt-in Google Tag Manager support.
+- Restricted Mailchimp templates, added CDN integrity checks and reduced page queries and search memory use.
+- **Upgrade** — Run `migrate` and `collectstatic`. Search loads up to 1,000 matches per model by default (`CJKCMS_SEARCH_MAX_RESULTS`). Check cache expiry for scheduled blocks on pages with navbar search.
+
+## [26.8.2–26.9.1]
+
+- Added Wagtail 8 support. Switched to `cjkcms-cache` and `cjkcms-seo` and dropped `wagtail-color-panel`.
+
+## [26.2.1–26.5.1]
+
+- Added language-specific footers and improved search sorting. Run `migrate` for footer languages.
+
+## [25.11.1–25.12.3]
+
+- Restricted the `django_settings` filter to `CJKCMS_DJANGO_SETTINGS_WHITELIST`, fixed Gravatar handling and removed version monitoring.
+- Added search sorting and fixed multilingual page links and Django 6 image formatting.
+
+## [25.3.1–25.8.2]
+
+- Added multi-step instructions, Steps and Icon with Text blocks, per-block themes and a Matomo fallback without JavaScript.
+
+## [25.2.1–25.2.6]
+
+- **Before migration 0024** — Save page-level SEO organization data. The migration deletes those fields. Re-enter the values in SEO settings.
+- Search now includes only models with `search_filterable = True` and limits results to the current locale.
+
+## [25.1.4–25.1.10]
+
+- Updated MDB navigation, added the `get_navbar` template tag and fixed anonymous menu labels.
 
 ## [25.1.3] - 2025-01-03
 ### Fixed
@@ -165,7 +84,7 @@ CMS blocks are JSON-based, and ignored in migrations, so If we removed the field
 ### Fixed
  - Update malformed robots.txt file
 
-## [24.6.4] - 2024-06-28
+## [24.6.5] - 2024-06-28
 ### Changed
  - Update mdb-ui-kit version to 7.3.2
 
@@ -231,7 +150,7 @@ CMS blocks are JSON-based, and ignored in migrations, so If we removed the field
  - Removed packages from pyproject.toml to rely on autodiscovery of setuptools
 
 
-## [24.2.4] - 2024-02-18
+## [24.2.5] - 2024-02-18
 ### Fixed
  - Broken setup dependencies in pyproject.toml
 
@@ -240,7 +159,7 @@ CMS blocks are JSON-based, and ignored in migrations, so If we removed the field
  - Customisable search box, with five different out-of-the-box display styles.
  - Updated setup configuration. Restored dependency on wagtail-seo and wagtail-cache which now support Wagtail 6.
 
-# [24.2.1] - 2024-02-08
+## [24.2.1] - 2024-02-08
 ### Fixed
  - Ensured compatibility with Wagtail 6.0 and Django 5.0.x
 
@@ -353,11 +272,3 @@ CMS blocks are JSON-based, and ignored in migrations, so If we removed the field
 
 ### Changed
 - dependencies updated to use cjkpl's forked pypi packages for wagtail-color-panel and wagtail-seo, as original packages do not yet have a Wagtail 5.x support
-
-<!-- >
-## [Unreleased]
-### Added
-### Changed
-### Fixed
-### Removed
-< -->

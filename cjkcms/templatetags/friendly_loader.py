@@ -8,7 +8,6 @@ import contextlib
 from django import template
 from django.template.base import TokenType
 from django.template.defaulttags import (
-    CommentNode,
     IfNode,
     LoadNode,
     find_library,
@@ -91,7 +90,8 @@ def do_if_has_tag(parser, token, negate=False):
     end_tag = f"end{bits[0]}"
     has_tag = all(tag in parser.tags for tag in bits[1:])
     has_tag = (not negate and has_tag) or (negate and not has_tag)
-    nodelist_true = nodelist_false = CommentNode()
+    # Template inheritance traverses both branches to find overridable blocks.
+    nodelist_true = nodelist_false = template.NodeList()
     if has_tag:
         nodelist_true = parser.parse(("else", end_tag))
         token = parser.next_token()

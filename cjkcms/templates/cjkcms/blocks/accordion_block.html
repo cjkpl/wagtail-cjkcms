@@ -4,27 +4,28 @@
 
 {% block block_render %}
 
-{% with a_id=self.accordion.id accordion=self.accordion %}
+{% with a_id=self.accordion.id panels=self.accordion.visible_panels %}
+{% if panels %}
 <div class="accordion" id="accordion-{{a_id}}">
-  {% for panel in accordion.accordion_panels.all %}
-    <div class="accordion-item">
-      <div class="accordion-header" id="accordion-heading-{{forloop.counter}}">
+  {% for panel in panels %}
+    <div class="accordion-item"{% if panel.custom_id %} id="{{ panel.custom_id }}"{% endif %}>
+      <div class="accordion-header" id="accordion-heading-{{a_id}}-{{forloop.counter}}">
         <h2 class="mb-0">
-          <button 
-            class="accordion-button {% if not forloop.first %}collapsed{% endif %}" 
+          <button
+            class="accordion-button {% if not forloop.first %}collapsed{% endif %}"
             type="button"
             data-mdb-collapse-init
-            data-bs-toggle="collapse" 
-            data-bs-target="#collapse-{{a_id}}-{{forloop.counter}}" 
+            data-bs-toggle="collapse"
+            data-bs-target="#collapse-{{a_id}}-{{forloop.counter}}"
             data-mdb-target="#collapse-{{a_id}}-{{forloop.counter}}"
             aria-expanded="{% if forloop.first %}true{% else %}false{% endif %}" aria-controls="collapse-{{a_id}}-{{forloop.counter}}">
             {{panel.name}}
           </button>
         </h2>
       </div>
-      <div id="collapse-{{a_id}}-{{forloop.counter}}" 
-           class="accordion-collapse collapse {% if forloop.first %}show{% endif %}" 
-           aria-labelledby="accordion-heading-{{forloop.counter}}" 
+      <div id="collapse-{{a_id}}-{{forloop.counter}}"
+           class="accordion-collapse collapse {% if forloop.first %}show{% endif %}"
+           aria-labelledby="accordion-heading-{{a_id}}-{{forloop.counter}}"
            data-bs-parent="#accordion-{{a_id}}"
            data-mdb-parent="#accordion-{{a_id}}">
         <div class="{% if panel.custom_css_class %}{{panel.custom_css_class}}{% else %}card-body{% endif %}">
@@ -34,5 +35,6 @@
     </div>
   {% endfor %}
 </div>
+{% endif %}
 {% endwith %}
 {% endblock %}

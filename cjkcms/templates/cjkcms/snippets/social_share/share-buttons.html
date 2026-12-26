@@ -1,0 +1,6 @@
+{% load cjkcms_components static %}
+{% share_url share_link as url_to_share %}
+{% if url_to_share %}
+  <link rel="stylesheet" href="{% static 'cjkcms/css/social-share.css' %}">
+  {% include "cjkcms/snippets/social_share/share-links.html" %}
+{% endif %}

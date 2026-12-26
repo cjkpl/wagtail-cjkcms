@@ -1,6 +1,6 @@
 {% load wagtailimages_tags %}
 
-<div class="row {%if self.settings.custom_css_class%}{{self.settings.custom_css_class}}{% endif %}">
+<div {% if self.settings.custom_id %}id="{{ self.settings.custom_id }}"{% endif %} class="row {%if self.settings.custom_css_class%}{{self.settings.custom_css_class}}{% endif %}">
 {% if self.image %}
     <div class="col-md-4">
     {% image self.image original as imagedata %}

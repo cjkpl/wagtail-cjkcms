@@ -1,5 +1,6 @@
 {% load friendly_loader wagtailcore_tags wagtailsettings_tags cjkcms_tags static %}
 {% friendly_load webpack_loader %}
+{% block theme_css %}
     {% if settings.cjkcms.LayoutSettings.frontend_theme == 'python-webpack' %} {# use python-webpack from Michael Yin #}
         {% if_has_tag stylesheet_pack %}
             {% stylesheet_pack 'app' %}
@@ -7,24 +8,30 @@
     {% else %}
         {% theme_css as theme_css_url %}
         <link href="{{ theme_css_url }}"{% asset_integrity theme_css_url %}
-            rel="stylesheet" 
+            rel="stylesheet"
             crossorigin="anonymous">
     {% endif %}
+{% endblock theme_css %}
 
+{% block custom_colors %}
     {% if settings.cjkcms.LayoutSettings.color_scheme == 'custom' %}
         <!-- Load local css variables sheet to override default colors etc -->
         <link
             href="{% static 'cjkcms/css/cjkcms-custom-theme.css' %}"
             rel="stylesheet">
     {% endif %}
+{% endblock custom_colors %}
 
+{% block bootstrap_icons %}
     {% if settings.cjkcms.LayoutSettings.bootstrap_icons %}
         <!-- Bootstrap icons (local) -->
         <link
             href="{% static 'cjkcms/bi/bootstrap-icons.css' %}"
             rel="stylesheet">
     {% endif %}
+{% endblock bootstrap_icons %}
 
+{% block font_awesome %}
     {% if settings.cjkcms.LayoutSettings.awesome_cdn %}
         <!-- Font Awesome -->
         <link
@@ -32,6 +39,9 @@
             rel="stylesheet"
             crossorigin="anonymous">
     {% endif %}
+{% endblock font_awesome %}
+
+{% block custom_font %}
     {% if settings.cjkcms.LayoutSettings.custom_font %}
         <!-- Google Fonts -->
         <link
@@ -44,3 +54,4 @@
             }
         </style>
     {% endif %}
+{% endblock custom_font %}

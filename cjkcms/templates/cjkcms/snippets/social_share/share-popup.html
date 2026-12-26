@@ -1,0 +1,24 @@
+{% load cjkcms_components i18n static %}
+{% share_url share_link as url_to_share %}
+{% if url_to_share %}
+  {% translate "Share" as default_title %}
+  {% with dialog_id=share_id|default:"cjkcms-share-popup" %}
+    <link rel="stylesheet" href="{% static 'cjkcms/css/social-share.css' %}">
+    <dialog class="cjkcms-share-popup" id="{{ dialog_id }}" aria-labelledby="{{ dialog_id }}-title">
+      <div class="cjkcms-share-content">
+        <header>
+          <h2 id="{{ dialog_id }}-title">{{ share_modal_title|default:default_title }}</h2>
+          <form method="dialog"><button type="submit" aria-label="{% translate 'Close' %}">&times;</button></form>
+        </header>
+        {% include "cjkcms/snippets/social_share/share-links.html" %}
+        <div class="cjkcms-share-copy">
+          <input readonly value="{{ url_to_share }}" aria-label="{% translate 'Link to share' %}">
+          <button type="button" data-copy-link>{% translate "Copy link" %}</button>
+        </div>
+        <div role="status" data-copied="{% translate 'Link copied' %}"
+             data-manual="{% translate 'Select and copy the link manually.' %}"></div>
+      </div>
+    </dialog>
+    <script type="module" src="{% static 'cjkcms/js/share-popup.js' %}"></script>
+  {% endwith %}
+{% endif %}

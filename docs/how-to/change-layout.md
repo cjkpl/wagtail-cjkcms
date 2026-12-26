@@ -17,3 +17,37 @@ CjkCMS offers:
   static files, for sites which must not load files from third parties
 - all [Bootswatch](https://bootswatch.com/) themes
 - light and dark [MDBootstrap](https://mdbootstrap.com/) themes
+
+## Choose stylesheets for one page template
+
+The default `cjkcms/snippets/frontend_assets.html` groups stylesheets into five
+Django template blocks. Each follows the site's Layout settings unless overridden.
+
+| Block | Stylesheet |
+| --- | --- |
+| `theme_css` | Theme CSS or the Webpack stylesheet pack |
+| `custom_colors` | Project CSS variables for the custom color scheme |
+| `bootstrap_icons` | Local Bootstrap Icons |
+| `font_awesome` | Font Awesome from the CDN |
+| `custom_font` | Custom font stylesheet and body font rule |
+
+To omit Bootstrap Icons on a page, create `myapp/compact_assets.html` in
+your project's templates directory.
+
+```django
+{% extends "cjkcms/snippets/frontend_assets.html" %}
+{% block bootstrap_icons %}{% endblock %}
+```
+
+Include that file in the page template's `frontend_assets` block.
+
+```django
+{% extends "cjkcms/pages/web_page.html" %}
+{% block frontend_assets %}
+    {% include "myapp/compact_assets.html" %}
+{% endblock %}
+```
+
+Django renders included templates separately, so define the stylesheet blocks
+in the template extending the asset snippet. The page's `frontend_scripts`
+block still controls the theme JavaScript.

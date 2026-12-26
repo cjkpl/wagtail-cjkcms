@@ -527,6 +527,9 @@ class Accordion(ClusterableModel):
         InlinePanel("accordion_panels", label=_("Panels")),
     ]
 
+    def visible_panels(self):
+        return self.accordion_panels.filter(is_visible=True)
+
     def __str__(self):
         return self.name
 
@@ -562,7 +565,10 @@ class AccordionPanel(Orderable, models.Model):
         verbose_name=_("Custom ID"),
     )
 
+    is_visible = models.BooleanField(default=True, verbose_name=_("Is visible?"))
+
     panels = [
+        FieldPanel("is_visible"),
         FieldPanel("custom_css_class"),
         FieldPanel("custom_id"),
         FieldPanel("name"),

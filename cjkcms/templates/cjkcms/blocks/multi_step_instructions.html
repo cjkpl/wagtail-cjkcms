@@ -1,5 +1,6 @@
 {% load wagtailcore_tags wagtailimages_tags cjkcms_tags static %}
 <div
+    {% if self.settings.custom_id %}id="{{ self.settings.custom_id }}"{% endif %}
     {% if self.settings.force_theme %}
         data-bs-theme="{{ self.settings.force_theme }}" data-mdb-theme="{{ self.settings.force_theme }}"
     {% endif %}

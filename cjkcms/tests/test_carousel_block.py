@@ -67,3 +67,9 @@ class CarouselBlockTests(TestCase):
         self.assertNotIn('visually-hidden""', html)
         labels = [attrs for tag, attrs in tags if attrs.get("class") == "visually-hidden"]
         self.assertEqual(len(labels), 2)
+
+    def test_indicators_and_slides_share_one_query(self):
+        block = CarouselBlock()
+        value = block.to_python({"carousel": self.carousel.pk, "settings": {}})
+        with self.assertNumQueries(1):
+            block.render(value, context={})

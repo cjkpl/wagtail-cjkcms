@@ -1,0 +1,8 @@
+{% load cjkcms_components i18n %}
+{% component_edit_url instance link as edit_url %}
+{% if edit_url %}
+  {% translate "Edit" as edit_label %}
+  <a href="{{ edit_url }}" target="_blank" rel="noopener noreferrer"
+     class="cjkcms-edit {% if type == 'main_button' %}btn btn-sm btn-danger position-fixed top-0 end-0 m-3 z-3{% elif type == 'button' %}btn btn-sm btn-danger{% else %}link-danger{% endif %} {{ styling }}"
+     title="{{ title|default:edit_label }}">{{ text|default:edit_label }} <i class="bi bi-pencil-fill" aria-hidden="true"></i></a>
+{% endif %}

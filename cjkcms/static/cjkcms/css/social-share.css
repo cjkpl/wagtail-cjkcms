@@ -1,0 +1,94 @@
+.cjkcms-share-links {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: .625rem;
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+
+.cjkcms-share-links .cjkcms-facebook { --channel: 25, 82, 178; }
+.cjkcms-share-links .cjkcms-twitter { --channel: 31, 37, 46; }
+.cjkcms-share-links .cjkcms-telegram { --channel: 0, 105, 154; }
+.cjkcms-share-links .cjkcms-whatsapp { --channel: 7, 94, 84; }
+
+.cjkcms-share-links a {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: .7rem .95rem;
+    border-radius: .5rem;
+    background: rgba(var(--channel), var(--share-opacity));
+    color: white;
+    font-size: .875rem;
+    font-weight: 600;
+    text-decoration: none;
+}
+
+.cjkcms-share-links a:is(:hover, :focus-visible) {
+    background: rgb(var(--channel));
+    color: white;
+    text-decoration: underline;
+}
+
+.cjkcms-share-links .bi::before { margin-right: .5rem; }
+
+.cjkcms-share-popup {
+    width: min(30rem, 94vw);
+    padding: 0;
+    border: 0;
+    border-radius: 1rem;
+    color: var(--bs-body-color, #1f252e);
+    background: var(--bs-body-bg, white);
+    box-shadow: 0 1rem 4rem #0003;
+}
+
+.cjkcms-share-popup::backdrop { background: #10192999; }
+.cjkcms-share-content { padding: clamp(1rem, 4vw, 1.5rem); }
+
+.cjkcms-share-popup header, .cjkcms-share-copy {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: .5rem;
+}
+
+.cjkcms-share-popup h2 { font-size: 1.25rem; margin: 0; overflow-wrap: anywhere; }
+.cjkcms-share-popup button {
+    border: 0;
+    border-radius: .5rem;
+    padding: .5rem .85rem;
+    cursor: pointer;
+    background: #1f252e;
+    color: white;
+    font: inherit;
+}
+
+.cjkcms-share-popup header button {
+    background: transparent;
+    color: inherit;
+    font-size: 1.6rem;
+    line-height: 1;
+    padding: .4rem .65rem;
+}
+
+.cjkcms-share-popup button:hover { text-decoration: underline; }
+.cjkcms-share-popup .cjkcms-share-links {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(11rem, 100%), 1fr));
+    margin: 1.25rem 0;
+}
+
+.cjkcms-share-copy input {
+    flex: 1;
+    min-width: 0;
+    border: 1px solid #969da5;
+    border-radius: .5rem;
+    padding: .5rem;
+    font: inherit;
+    color: inherit;
+    background: transparent;
+}
+
+.cjkcms-share-popup [role="status"]:not(:empty) { margin-top: .75rem; }

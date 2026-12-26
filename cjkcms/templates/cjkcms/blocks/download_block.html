@@ -5,11 +5,11 @@
         data-ga-event-category='{{self.settings.ga_tracking_event_category|default:"Download"}}'
         data-ga-event-label='{{self.settings.ga_tracking_event_label|default:self.button_title}}'
     {% endif %}
-    title="{{ self.alt_text|safe }}"
+    title="{{ self.alt_text }}"
     class='btn {{ self.button_style }} {{ self.button_size }} {{ self.settings.custom_css_class }}'
     {% if self.settings.custom_id %}id="{{ self.settings.custom_id }}"{% endif %}>
 {% if self.button_title %}
-    {{ self.button_title|safe }}
+    {{ self.button_title }}
 {% else %}
     Download {{ self.downloadable_file.title }}
 {% endif %}

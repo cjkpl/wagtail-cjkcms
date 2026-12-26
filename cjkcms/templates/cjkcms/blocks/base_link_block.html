@@ -28,8 +28,7 @@
                 {% image value.image max-200x200 as img %}
                 <img src="{{img.url}}" class="w-100" alt="{{img.image.title}}"/>
             {% elif value.display_text %}
-                {% link_display value.display_text as dt %}
-                {{dt|safe}}
+                {% link_display value.display_text %}
             {% elif value.page %}
                 {{value.page.title}}
             {% elif value.document %}

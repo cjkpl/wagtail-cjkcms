@@ -20,8 +20,64 @@ CjkCMS offers:
 
 ## Choose stylesheets for one page template
 
-The default `cjkcms/snippets/frontend_assets.html` groups stylesheets into five
-Django template blocks. Each follows the site's Layout settings unless overridden.
+Since CjkCMS 26.12.3, you can skip Bootstrap Icons and Font Awesome on a
+landing page while keeping both enabled elsewhere. The theme and other
+stylesheets still follow **Settings → Layout**.
+
+### 1. Create the asset template
+
+Save this as `templates/myapp/landing_assets.html` in your Django app.
+An empty block omits that stylesheet. To keep Font Awesome, remove the
+`font_awesome` line.
+
+```django
+{% extends "cjkcms/snippets/frontend_assets.html" %}
+
+{% block bootstrap_icons %}{% endblock %}
+{% block font_awesome %}{% endblock %}
+```
+
+### 2. Include it in the landing page
+
+Save this as `templates/myapp/landing.html`. If you already have a landing
+page template, add just the `frontend_assets` block to it.
+
+```django
+{% extends "cjkcms/pages/web_page.html" %}
+
+{% block frontend_assets %}
+    {% include "myapp/landing_assets.html" %}
+{% endblock %}
+```
+
+Django renders included templates separately. Put the individual stylesheet
+overrides in `landing_assets.html`. Defining them directly in `landing.html`
+has no effect.
+
+### 3. Select the template in Wagtail
+
+If the page already uses your template, skip this step. Otherwise, add the
+new choice in your Django settings. This example keeps the default choices
+and adds one for the `WebPage` model.
+
+```python
+from cjkcms.settings import _DefaultSettings
+
+CJKCMS_FRONTEND_TEMPLATES_PAGES = {
+    **_DefaultSettings.CJKCMS_FRONTEND_TEMPLATES_PAGES,
+    "webpage": [("myapp/landing.html", "Landing page")],
+}
+```
+
+If you already define this setting, append the tuple to your existing
+`"webpage"` list. For a different page model, use its lowercase class name.
+
+Restart Django, edit the page and choose **Layout → Visual Design → Template
+→ Landing page**. Preview the page and check its HTML source. The theme
+stylesheet should still appear, with no links to `bootstrap-icons.css` or
+`font-awesome/`. Check the navbar and footer for missing icons before publishing.
+
+### Available stylesheet blocks
 
 | Block | Stylesheet |
 | --- | --- |
@@ -31,23 +87,4 @@ Django template blocks. Each follows the site's Layout settings unless overridde
 | `font_awesome` | Font Awesome from the CDN |
 | `custom_font` | Custom font stylesheet and body font rule |
 
-To omit Bootstrap Icons on a page, create `myapp/compact_assets.html` in
-your project's templates directory.
-
-```django
-{% extends "cjkcms/snippets/frontend_assets.html" %}
-{% block bootstrap_icons %}{% endblock %}
-```
-
-Include that file in the page template's `frontend_assets` block.
-
-```django
-{% extends "cjkcms/pages/web_page.html" %}
-{% block frontend_assets %}
-    {% include "myapp/compact_assets.html" %}
-{% endblock %}
-```
-
-Django renders included templates separately, so define the stylesheet blocks
-in the template extending the asset snippet. The page's `frontend_scripts`
-block still controls the theme JavaScript.
+The page's `frontend_scripts` block controls theme JavaScript separately.

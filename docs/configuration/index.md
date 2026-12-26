@@ -4,6 +4,9 @@
 
 ### Layout settings
 
+Use **Settings → Layout** for site-wide defaults. To omit stylesheets on
+selected pages, see [Choose stylesheets for one page template](../how-to/change-layout.md#choose-stylesheets-for-one-page-template).
+
 #### Breadcrumbs
 
 CjkCMS provides breadcrumbs for pages. You can enable them by activating a checkbox in:

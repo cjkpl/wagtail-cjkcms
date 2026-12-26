@@ -18,4 +18,6 @@ CjkCMS offers a [set of management commands](management_commands/index.md) to he
 * `clear-embeds` - Clear OEmbed cache. 
 
 ## How to guides
+
+* [Choose stylesheets for one page template](how-to/change-layout.md#choose-stylesheets-for-one-page-template) — skip Bootstrap Icons or Font Awesome on a landing page.
 * Protected Vimeo content - [custom OEmbed finder](how-to/oembed_finder.md)
